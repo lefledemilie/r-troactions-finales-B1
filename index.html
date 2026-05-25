@@ -827,14 +827,21 @@
     </div>
   </div>
 
-  <div class="divider"></div>
-
-  <h3 class="sub-title">Activité interculturelle</h3>
-
-  <div class="field-group">
-    <label>Activité interculturelle Canada — ton avis</label>
-    <textarea rows="3" placeholder="Qu'as-tu pensé de l'activité interculturelle avec le Canada ? Ce que tu as aimé, ce qui t'a surpris…"></textarea>
+  <div class="activity-card">
+    <div class="info">
+      <strong>Activité interculturelle Canada</strong>
+      <small>Échange et découverte culturelle</small>
+    </div>
+    <div class="star-group">
+      <input type="radio" name="r-canada-stars" id="r-canada-5" value="5"><label for="r-canada-5">★</label>
+      <input type="radio" name="r-canada-stars" id="r-canada-4" value="4"><label for="r-canada-4">★</label>
+      <input type="radio" name="r-canada-stars" id="r-canada-3" value="3"><label for="r-canada-3">★</label>
+      <input type="radio" name="r-canada-stars" id="r-canada-2" value="2"><label for="r-canada-2">★</label>
+      <input type="radio" name="r-canada-stars" id="r-canada-1" value="1"><label for="r-canada-1">★</label>
+    </div>
   </div>
+
+  <div class="divider"></div>
 
   <div class="field-group">
     <label>Des idées d'activités pour l'an prochain ?</label>
@@ -934,9 +941,9 @@ function submitForm() {
     progression:         getTextarea(3),
     monet:               getRadio('r-monet'),
     casa:                getRadio('r-casa'),
-    canada:              getTextarea(4),
-    idees:               getTextarea(5),
-    mot_final:           getTextarea(6)
+    canada_stars:        getRadio('r-canada-stars'),
+    idees:               getTextarea(4),
+    mot_final:           getTextarea(5)
   };
 
   fetch('https://script.google.com/macros/s/AKfycbwFgIsAVsUu4xttTGPgfzgojsRSQnj3XHxokLPJMbrQNXS4Idp3McWXJdOrfqNVd_gJ/exec', {
