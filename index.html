@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilan de fin d'année — Groupe B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --coral-50: #FAECE7;
+    --coral-200: #F0997B;
+    --coral-400: #D85A30;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #faf8f4;
+    color: #2C2C2A;
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--teal-800) 0%, var(--teal-600) 60%, var(--teal-400) 100%);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #E1F5EE;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #9FE1CB;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    font-weight: 300;
+    margin-top: 0.8rem;
+  }
+
+  .steps-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--teal-800);
+    padding: 0 2rem 1rem;
+  }
+
+  .step-dot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  .step-dot.active { opacity: 1; }
+
+  .step-dot .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+    margin-bottom: 4px;
+    transition: all 0.2s;
+  }
+
+  .step-dot.active .dot {
+    background: #fff;
+    color: var(--teal-600);
+    border-color: #fff;
+  }
+
+  .step-dot.done .dot {
+    background: var(--teal-200);
+    border-color: var(--teal-200);
+    color: var(--teal-800);
+    opacity: 0.8;
+  }
+
+  .step-dot .label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    max-width: 70px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 2.5rem 0 1rem;
+    border-bottom: 2px solid var(--teal-200);
+    margin-bottom: 2rem;
+  }
+
+  .section-header .number {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-400);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--teal-800);
+    line-height: 1.2;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-top: 0.5rem;
+    font-weight: 300;
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    transition: box-shadow 0.2s;
+    gap: 1rem;
+  }
+
+  .rating-row:hover { box-shadow: 0 2px 12px rgba(29,158,117,0.08); }
+
+  .rating-row .item-name {
+    font-size: 15px;
+    color: var(--gray-800);
+    flex: 1;
+    font-weight: 400;
+  }
+
+  .rating-row .item-name span {
+    display: block;
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+  }
+
+  .stars input[type="radio"] { display: none; }
+
+  .stars label {
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--gray-100);
+    transition: color 0.15s, transform 0.1s;
+    line-height: 1;
+  }
+
+  .stars label:hover { transform: scale(1.2); }
+
+  .stars input[type="radio"]:checked ~ label,
+  .stars label:hover,
+  .stars label:hover ~ label { color: var(--gray-100); }
+
+  .stars:has(input:checked) label { color: var(--gray-100); }
+  .stars input:checked ~ label { color: var(--gray-100); }
+
+  .star-group { display: flex; gap: 4px; flex-direction: row-reverse; }
+  .star-group input[type="radio"] { display: none; }
+  .star-group label { font-size: 24px; cursor: pointer; color: #D3D1C7; transition: color 0.15s, transform 0.1s; }
+  .star-group label:hover { transform: scale(1.15); }
+  .star-group input:checked ~ label,
+  .star-group label:hover,
+  .star-group label:hover ~ label { color: #EF9F27; }
+
+  .field-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-600);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  .field-group textarea,
+  .field-group input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: var(--gray-800);
+    background: #fff;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .field-group textarea:focus,
+  .field-group input[type="text"]:focus {
+    border-color: var(--teal-400);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  .feeling-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .feeling-option input[type="radio"] { display: none; }
+
+  .feeling-option label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--gray-600);
+    transition: all 0.2s;
+    user-select: none;
+    font-weight: 400;
+  }
+
+  .feeling-option input:checked + label {
+    background: var(--teal-50);
+    border-color: var(--teal-400);
+    color: var(--teal-600);
+    font-weight: 700;
+  }
+
+  .feeling-option label:hover {
+    border-color: var(--teal-200);
+    background: var(--teal-50);
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-chip input[type="checkbox"] { display: none; }
+
+  .skill-chip label {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--gray-600);
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+
+  .skill-chip input:checked + label {
+    background: var(--teal-50);
+    border-color: var(--teal-400);
+    color: var(--teal-600);
+    font-weight: 700;
+  }
+
+  .card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 500px) { .card-row { grid-template-columns: 1fr; } }
+
+  .evolution-card {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .evolution-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--teal-600);
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+
+  .activity-card {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .activity-card .info { flex: 1; }
+  .activity-card .info strong { display: block; font-size: 15px; color: var(--gray-800); }
+  .activity-card .info small { font-size: 12px; color: var(--gray-400); font-weight: 300; }
+
+  .message-box {
+    background: linear-gradient(135deg, var(--teal-50) 0%, var(--coral-50) 100%);
+    border: 1px solid var(--teal-200);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .message-box::before {
+    content: '❝';
+    font-size: 40px;
+    color: var(--teal-200);
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    line-height: 1;
+    font-family: serif;
+  }
+
+  .message-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--teal-800);
+    line-height: 1.8;
+    font-style: italic;
+    padding-left: 1rem;
+  }
+
+  .message-box .signature {
+    text-align: right;
+    margin-top: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--teal-600);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .textarea-final {
+    width: 100%;
+    min-height: 150px;
+    padding: 1rem 1.25rem;
+    border: 2px dashed var(--teal-200);
+    border-radius: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--teal-800);
+    background: #fff;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.7;
+  }
+
+  .textarea-final:focus { border-color: var(--teal-400); }
+  .textarea-final::placeholder { color: var(--teal-200); }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary {
+    background: var(--teal-600);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--teal-800); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray-400);
+    border: 1px solid var(--gray-100);
+  }
+
+  .btn-ghost:hover { color: var(--gray-600); background: var(--gray-50); }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--teal-600), var(--teal-400));
+    color: #fff;
+    padding: 1rem 2.5rem;
+    font-size: 16px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(15,110,86,0.3);
+  }
+
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(15,110,86,0.4); }
+
+  .progress-line {
+    height: 3px;
+    background: var(--gray-100);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal-400), var(--teal-200));
+    transition: width 0.4s ease;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .success-screen.active { display: block; animation: fadeIn 0.5s ease; }
+
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--teal-50);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 1.5rem;
+    border: 3px solid var(--teal-200);
+  }
+
+  .print-note {
+    background: var(--amber-50);
+    border: 1px solid #FAC775;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: var(--amber-400);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--gray-100);
+    margin: 1.5rem 0;
+  }
+
+  h3.sub-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal-600);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3.sub-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--teal-50);
+  }
+
+  .rating-row-simple {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 10px;
+    margin-bottom: 0.6rem;
+    gap: 1rem;
+  }
+
+  .rating-row-simple .name {
+    font-size: 15px;
+    color: var(--gray-800);
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Groupe B1 · 2024–2025</div>
+  <h1>Bilan de <em>fin d'année</em></h1>
+  <p>Quelques minutes pour partager ton expérience — merci pour ton honnêteté 🌿</p>
+</div>
+
+<div class="steps-bar" id="stepsBar">
+  <div class="step-dot active" onclick="goTo(0)" data-step="0"><div class="dot">1</div><div class="label">Matériel</div></div>
+  <div class="step-dot" onclick="goTo(1)" data-step="1"><div class="dot">2</div><div class="label">Prof &amp; cours</div></div>
+  <div class="step-dot" onclick="goTo(2)" data-step="2"><div class="dot">3</div><div class="label">Mon profil</div></div>
+  <div class="step-dot" onclick="goTo(3)" data-step="3"><div class="dot">4</div><div class="label">Activités</div></div>
+  <div class="step-dot" onclick="goTo(4)" data-step="4"><div class="dot">5</div><div class="label">Message</div></div>
+</div>
+
+<div class="progress-line"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+
+<div class="container">
+
+<!-- SECTION 1 : Matériel -->
+<div class="section active" id="sec0">
+  <div class="section-header">
+    <div class="number">Section 01</div>
+    <h2>Organisation du matériel</h2>
+    <p>Note chaque support de 1 (peu utile) à 5 (très utile)</p>
+  </div>
+
+  <div class="print-note">📌 Tes réponses sont anonymes — sois sincère(e) !</div>
+
+  <h3 class="sub-title">Supports pédagogiques</h3>
+
+  <div class="rating-row">
+    <div class="item-name">Livre de l'élève <span>Manuel principal du cours</span></div>
+    <div class="star-group" id="r-livre">
+      <input type="radio" name="r-livre" id="r-livre-5" value="5"><label for="r-livre-5">★</label>
+      <input type="radio" name="r-livre" id="r-livre-4" value="4"><label for="r-livre-4">★</label>
+      <input type="radio" name="r-livre" id="r-livre-3" value="3"><label for="r-livre-3">★</label>
+      <input type="radio" name="r-livre" id="r-livre-2" value="2"><label for="r-livre-2">★</label>
+      <input type="radio" name="r-livre" id="r-livre-1" value="1"><label for="r-livre-1">★</label>
+    </div>
+  </div>
+
+  <div class="rating-row">
+    <div class="item-name">Journal de bord <span>Cahier de suivi personnel</span></div>
+    <div class="star-group" id="r-journal">
+      <input type="radio" name="r-journal" id="r-journal-5" value="5"><label for="r-journal-5">★</label>
+      <input type="radio" name="r-journal" id="r-journal-4" value="4"><label for="r-journal-4">★</label>
+      <input type="radio" name="r-journal" id="r-journal-3" value="3"><label for="r-journal-3">★</label>
+      <input type="radio" name="r-journal" id="r-journal-2" value="2"><label for="r-journal-2">★</label>
+      <input type="radio" name="r-journal" id="r-journal-1" value="1"><label for="r-journal-1">★</label>
+    </div>
+  </div>
+
+  <div class="rating-row">
+    <div class="item-name">Livre de grammaire <span>Référence grammaticale</span></div>
+    <div class="star-group" id="r-gram">
+      <input type="radio" name="r-gram" id="r-gram-5" value="5"><label for="r-gram-5">★</label>
+      <input type="radio" name="r-gram" id="r-gram-4" value="4"><label for="r-gram-4">★</label>
+      <input type="radio" name="r-gram" id="r-gram-3" value="3"><label for="r-gram-3">★</label>
+      <input type="radio" name="r-gram" id="r-gram-2" value="2"><label for="r-gram-2">★</label>
+      <input type="radio" name="r-gram" id="r-gram-1" value="1"><label for="r-gram-1">★</label>
+    </div>
+  </div>
+
+  <div class="rating-row">
+    <div class="item-name">Livres de lecture <span>Textes et lectures complémentaires</span></div>
+    <div class="star-group" id="r-lecture">
+      <input type="radio" name="r-lecture" id="r-lecture-5" value="5"><label for="r-lecture-5">★</label>
+      <input type="radio" name="r-lecture" id="r-lecture-4" value="4"><label for="r-lecture-4">★</label>
+      <input type="radio" name="r-lecture" id="r-lecture-3" value="3"><label for="r-lecture-3">★</label>
+      <input type="radio" name="r-lecture" id="r-lecture-2" value="2"><label for="r-lecture-2">★</label>
+      <input type="radio" name="r-lecture" id="r-lecture-1" value="1"><label for="r-lecture-1">★</label>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="field-group">
+    <label>Suggestions pour améliorer le matériel</label>
+    <textarea rows="3" placeholder="Des idées pour améliorer les supports utilisés…"></textarea>
+  </div>
+
+  <div class="nav-buttons">
+    <span></span>
+    <button class="btn btn-primary" onclick="goTo(1)">Suivant →</button>
+  </div>
+</div>
+
+<!-- SECTION 2 : Professeur -->
+<div class="section" id="sec1">
+  <div class="section-header">
+    <div class="number">Section 02</div>
+    <h2>Professeure &amp; cours</h2>
+    <p>Note de 1 à 5 et laisse des suggestions si tu le souhaites</p>
+  </div>
+
+  <h3 class="sub-title">Évaluation</h3>
+
+  <div class="rating-row">
+    <div class="item-name">Organisation des classes <span>Clarté, structure, gestion du temps</span></div>
+    <div class="star-group">
+      <input type="radio" name="r-orga" id="r-orga-5" value="5"><label for="r-orga-5">★</label>
+      <input type="radio" name="r-orga" id="r-orga-4" value="4"><label for="r-orga-4">★</label>
+      <input type="radio" name="r-orga" id="r-orga-3" value="3"><label for="r-orga-3">★</label>
+      <input type="radio" name="r-orga" id="r-orga-2" value="2"><label for="r-orga-2">★</label>
+      <input type="radio" name="r-orga" id="r-orga-1" value="1"><label for="r-orga-1">★</label>
+    </div>
+  </div>
+
+  <div class="rating-row">
+    <div class="item-name">Dynamisme &amp; ambiance <span>Énergie, motivation, atmosph̀ère de classe</span></div>
+    <div class="star-group">
+      <input type="radio" name="r-dyna" id="r-dyna-5" value="5"><label for="r-dyna-5">★</label>
+      <input type="radio" name="r-dyna" id="r-dyna-4" value="4"><label for="r-dyna-4">★</label>
+      <input type="radio" name="r-dyna" id="r-dyna-3" value="3"><label for="r-dyna-3">★</label>
+      <input type="radio" name="r-dyna" id="r-dyna-2" value="2"><label for="r-dyna-2">★</label>
+      <input type="radio" name="r-dyna" id="r-dyna-1" value="1"><label for="r-dyna-1">★</label>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="field-group">
+    <label>Suggestions pour la professeure</label>
+    <textarea rows="4" placeholder="Ce qui pourrait être amélioré, des remarques constructives…"></textarea>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goTo(0)">← Précédent</button>
+    <button class="btn btn-primary" onclick="goTo(2)">Suivant →</button>
+  </div>
+</div>
+
+<!-- SECTION 3 : Profil de l'élève -->
+<div class="section" id="sec2">
+  <div class="section-header">
+    <div class="number">Section 03</div>
+    <h2>Mon profil &amp; mon évolution</h2>
+    <p>Réfléchis à ton parcours depuis la rentrée</p>
+  </div>
+
+  <div class="card-row">
+    <div class="evolution-card">
+      <h4>À la rentrée, je me sentais…</h4>
+      <div class="feeling-grid">
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb1" value="confiant"><label for="fb1">😊 Confiant(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb2" value="stresse"><label for="fb2">😰 Stressé(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb3" value="motive"><label for="fb3">💪 Motivé(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb4" value="timide"><label for="fb4">🤫 Timide</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb5" value="perdu"><label for="fb5">😵 Perdu(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-before" id="fb6" value="curieux"><label for="fb6">🤓 Curieux/se</label></div>
+      </div>
+    </div>
+    <div class="evolution-card">
+      <h4>Aujourd'hui, je me sens…</h4>
+      <div class="feeling-grid">
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa1" value="confiant"><label for="fa1">😊 Confiant(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa2" value="stresse"><label for="fa2">😰 Stressé(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa3" value="motive"><label for="fa3">💪 Motivé(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa4" value="timide"><label for="fa4">🤫 Timide</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa5" value="perdu"><label for="fa5">😵 Perdu(e)</label></div>
+        <div class="feeling-option"><input type="radio" name="feeling-after" id="fa6" value="curieux"><label for="fa6">🤓 Curieux/se</label></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Compétences</h3>
+
+  <div class="field-group">
+    <label>Dans quelles compétences penses-tu avoir progressé ?</label>
+    <div class="skill-chips">
+      <div class="skill-chip"><input type="checkbox" id="sk1"><label for="sk1">🗣️ Expression orale</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk2"><label for="sk2">✍️ Expression écrite</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk3"><label for="sk3">👂 Compréhension orale</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk4"><label for="sk4">📖 Compréhension écrite</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk5"><label for="sk5">📝 Grammaire</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk6"><label for="sk6">📚 Vocabulaire</label></div>
+      <div class="skill-chip"><input type="checkbox" id="sk7"><label for="sk7">🌍 Culture française</label></div>
+    </div>
+    <textarea rows="2" placeholder="Pourquoi ? Qu'est-ce qui t'a le plus aidé(e) ?" style="margin-top: 0.75rem;"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label>Où voudrais-tu progresser davantage l'an prochain ?</label>
+    <textarea rows="3" placeholder="Les compétences que tu aimerais encore améliorer…"></textarea>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goTo(1)">← Précédent</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Suivant →</button>
+  </div>
+</div>
+
+<!-- SECTION 4 : Activités culturelles -->
+<div class="section" id="sec3">
+  <div class="section-header">
+    <div class="number">Section 04</div>
+    <h2>Activités culturelles</h2>
+    <p>Qu'as-tu pensé des sorties et activités de cette année ?</p>
+  </div>
+
+  <h3 class="sub-title">Note les activités</h3>
+
+  <div class="activity-card">
+    <div class="info">
+      <strong>Intervention de Sarah — Claude Monet</strong>
+      <small>Présentation artistique et culturelle</small>
+    </div>
+    <div class="star-group">
+      <input type="radio" name="r-monet" id="r-monet-5" value="5"><label for="r-monet-5">★</label>
+      <input type="radio" name="r-monet" id="r-monet-4" value="4"><label for="r-monet-4">★</label>
+      <input type="radio" name="r-monet" id="r-monet-3" value="3"><label for="r-monet-3">★</label>
+      <input type="radio" name="r-monet" id="r-monet-2" value="2"><label for="r-monet-2">★</label>
+      <input type="radio" name="r-monet" id="r-monet-1" value="1"><label for="r-monet-1">★</label>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="info">
+      <strong>Sortie à Casa Navas</strong>
+      <small>Visite culturelle et architecturale</small>
+    </div>
+    <div class="star-group">
+      <input type="radio" name="r-casa" id="r-casa-5" value="5"><label for="r-casa-5">★</label>
+      <input type="radio" name="r-casa" id="r-casa-4" value="4"><label for="r-casa-4">★</label>
+      <input type="radio" name="r-casa" id="r-casa-3" value="3"><label for="r-casa-3">★</label>
+      <input type="radio" name="r-casa" id="r-casa-2" value="2"><label for="r-casa-2">★</label>
+      <input type="radio" name="r-casa" id="r-casa-1" value="1"><label for="r-casa-1">★</label>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 class="sub-title">Activité interculturelle</h3>
+
+  <div class="field-group">
+    <label>Activité interculturelle Canada — ton avis</label>
+    <textarea rows="3" placeholder="Qu'as-tu pensé de l'activité interculturelle avec le Canada ? Ce que tu as aimé, ce qui t'a surpris…"></textarea>
+  </div>
+
+  <div class="field-group">
+    <label>Des idées d'activités pour l'an prochain ?</label>
+    <textarea rows="3" placeholder="Des sorties, des projets, des thèmes culturels qui t'intéresseraient…"></textarea>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="goTo(2)">← Précédent</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Suivant →</button>
+  </div>
+</div>
+
+<!-- SECTION 5 : Message final -->
+<div class="section" id="sec4">
+  <div class="section-header">
+    <div class="number">Section 05</div>
+    <h2>Un mot pour finir</h2>
+    <p>Un espace libre pour toi</p>
+  </div>
+
+  <div class="message-box">
+    <p>J'ai été très heureuse de vous rencontrer et de faire classe avec vous. Mon petit groupe de filles, très attachantes et studieuses. J'espère que vous aurez passé de bons moments et que vous garderez un bon souvenir de nos classes. J'ai beaucoup appris à vos côtés et je vous en remercie.</p>
+    <div class="signature">— Votre professeure 🌿</div>
+  </div>
+
+  <div class="field-group" style="margin-top: 2rem;">
+    <label>Ton petit mot pour moi ✨</label>
+    <textarea class="textarea-final" placeholder="Écris librement ce qui te vient du cœur…"></textarea>
+  </div>
+
+  <div class="nav-buttons" style="justify-content: space-between;">
+    <button class="btn btn-ghost" onclick="goTo(3)">← Précédent</button>
+    <button class="btn btn-submit" onclick="submitForm()">Envoyer mon bilan 🌿</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="success">
+  <div class="success-icon">🌿</div>
+  <h2 style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal-800); margin-bottom:0.75rem;">Merci beaucoup !</h2>
+  <p style="color:var(--gray-600); font-size:16px; max-width:420px; margin:0 auto 1.5rem; line-height:1.7;">Ton bilan a bien été envoyé. Tes retours sont précieux — ils m'aideront à améliorer les cours pour l'an prochain. 💚</p>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; color:var(--teal-600); font-size:15px;">Bonne continuation et à bientôt !</p>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const total = 5;
+
+function goTo(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec' + n).classList.add('active');
+  document.querySelectorAll('.step-dot').forEach((dot, i) => {
+    dot.classList.remove('active', 'done');
+    if (i === n) dot.classList.add('active');
+    else if (i < n) dot.classList.add('done');
+  });
+  document.getElementById('progressFill').style.width = ((n + 1) / total * 100) + '%';
+  current = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function submitForm() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('success').classList.add('active');
+  document.getElementById('stepsBar').style.opacity = '0.4';
+  document.getElementById('progressFill').style.width = '100%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
