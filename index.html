@@ -587,7 +587,7 @@
 <body>
 
 <div class="hero">
-  <div class="hero-tag">Groupe B1 · 2024–2025</div>
+  <div class="hero-tag">Groupe B1 · 2025–2026</div>
   <h1>Bilan de <em>fin d'année</em></h1>
   <p>Quelques minutes pour partager ton expérience — merci pour ton honnêteté 🌿</p>
 </div>
@@ -657,6 +657,17 @@
       <input type="radio" name="r-lecture" id="r-lecture-3" value="3"><label for="r-lecture-3">★</label>
       <input type="radio" name="r-lecture" id="r-lecture-2" value="2"><label for="r-lecture-2">★</label>
       <input type="radio" name="r-lecture" id="r-lecture-1" value="1"><label for="r-lecture-1">★</label>
+    </div>
+  </div>
+
+  <div class="rating-row">
+    <div class="item-name">Moodle <span>Plateforme de l'élève</span></div>
+    <div class="star-group" id="r-moodle">
+      <input type="radio" name="r-moodle" id="r-moodle-5" value="5"><label for="r-moodle-5">★</label>
+      <input type="radio" name="r-moodle" id="r-moodle-4" value="4"><label for="r-moodle-4">★</label>
+      <input type="radio" name="r-moodle" id="r-moodle-3" value="3"><label for="r-moodle-3">★</label>
+      <input type="radio" name="r-moodle" id="r-moodle-2" value="2"><label for="r-moodle-2">★</label>
+      <input type="radio" name="r-moodle" id="r-moodle-1" value="1"><label for="r-moodle-1">★</label>
     </div>
   </div>
 
@@ -887,7 +898,54 @@ function goTo(n) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function getRadio(name) {
+  var el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : '';
+}
+
+function getCheckboxes(name) {
+  return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(e => e.value).join(', ');
+}
+
+function getSkills() {
+  return Array.from(document.querySelectorAll('.skill-chip input:checked')).map(e => e.id).join(', ');
+}
+
+function getTextarea(index) {
+  var all = document.querySelectorAll('textarea');
+  return all[index] ? all[index].value : '';
+}
+
 function submitForm() {
+  var data = {
+    livre:               getRadio('r-livre'),
+    journal:             getRadio('r-journal'),
+    grammaire:           getRadio('r-gram'),
+    lecture:             getRadio('r-lecture'),
+    moodle:              getRadio('r-moodle'),
+    suggestions_materiel: getTextarea(0),
+    orga:                getRadio('r-orga'),
+    dynamisme:           getRadio('r-dyna'),
+    suggestions_prof:    getTextarea(1),
+    feeling_before:      getRadio('feeling-before'),
+    feeling_after:       getRadio('feeling-after'),
+    competences:         getSkills(),
+    competences_comment: getTextarea(2),
+    progression:         getTextarea(3),
+    monet:               getRadio('r-monet'),
+    casa:                getRadio('r-casa'),
+    canada:              getTextarea(4),
+    idees:               getTextarea(5),
+    mot_final:           getTextarea(6)
+  };
+
+  fetch('https://script.google.com/macros/s/AKfycbwFgIsAVsUu4xttTGPgfzgojsRSQnj3XHxokLPJMbrQNXS4Idp3McWXJdOrfqNVd_gJ/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('success').classList.add('active');
   document.getElementById('stepsBar').style.opacity = '0.4';
